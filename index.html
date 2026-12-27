@@ -1,262 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>作品集 | 你的名字</title>
-<meta name="description" content="个人作品集 · Python 开发与数据采集">
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<style>
-  :root{
-    --teal:#128ba3; --teal-dark:#0d7890; --teal-soft:#e6f3f7;
-    --ink:#1c2b38; --muted:#7c8a96; --line:#e2e9ef; --card:#fff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-    color:var(--ink); background:linear-gradient(180deg,#eaf2f9 0%,#f2f8fb 42%,#f8fbfd 100%);
-    -webkit-font-smoothing:antialiased; line-height:1.6;
-  }
-  .wrap{max-width:1120px;margin:0 auto;padding:0 40px}
-  a{text-decoration:none;color:inherit}
-  header{border-bottom:1px solid rgba(18,139,163,.10)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
-  .logo{display:flex;align-items:center;gap:10px}
-  .logo .mark{width:30px;height:30px;border-radius:4px;background:var(--teal);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;letter-spacing:.5px}
-  .logo .txt{font-size:12px;letter-spacing:2.5px;color:#3c4b57;font-weight:500}
-  nav{display:flex;gap:34px}
-  nav a{font-size:13px;color:#5f6d79;transition:color .2s}
-  nav a:hover{color:var(--teal)}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Python 数据采集作品集" />
+    <title>作品集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="01个人作品集/style.css" />
+  </head>
+  <body>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
-  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center;padding:88px 0 62px}
-  .eyebrow{font-size:10.5px;letter-spacing:3px;color:var(--teal);font-weight:500;text-transform:uppercase}
-  h1{font-size:56px;font-weight:400;letter-spacing:-1px;line-height:1.25;margin:22px 0 0}
-  h1 .name{color:var(--teal);font-weight:600}
-  .role{font-size:18px;margin-top:16px;color:#3b4a57}
-  .desc{font-size:13.5px;color:var(--muted);line-height:1.95;margin-top:16px;max-width:430px}
-  .btns{display:flex;gap:11px;margin-top:34px;flex-wrap:wrap}
-  .btn{font-size:13px;padding:12px 23px;border-radius:5px;border:1px solid transparent;
-    transition:transform .18s,box-shadow .18s,background .18s;display:inline-block}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(18,139,163,.20)}
-  .btn-primary:hover{background:var(--teal-dark)}
-  .btn-ghost{background:rgba(255,255,255,.85);border-color:#dce5ec;color:#4d5b67}
-  .btn-ghost:hover{box-shadow:0 6px 16px rgba(30,60,90,.08);color:var(--teal)}
-
-  .card{background:var(--card);border-radius:10px;box-shadow:0 14px 36px rgba(30,65,95,.09);
-    padding:32px 34px;justify-self:end;width:100%;max-width:340px}
-  .card .avatar{width:58px;height:58px;border-radius:6px;background:var(--teal);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;letter-spacing:1px;margin-bottom:28px}
-  .card .row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;
-    border-bottom:1px solid var(--line);font-size:12px}
-  .card .row .k{color:var(--muted)}
-  .card .row .v{color:#33424e}
-  .bars{display:flex;gap:6px;margin-top:26px}
-  .bars i{height:3px;flex:1;border-radius:2px;display:block}
-
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);padding:44px 0 96px}
-  .stat .num{font-size:30px;color:var(--teal);font-weight:500;letter-spacing:-.5px}
-  .stat .lab{font-size:12px;color:var(--muted);margin-top:6px}
-
-  .section{padding:26px 0 90px}
-  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-  h2{font-size:34px;font-weight:500;margin-top:14px;letter-spacing:-.5px}
-  .filters{display:flex;gap:22px;flex-wrap:wrap;padding-bottom:6px}
-  .filters button{background:none;border:none;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;padding:4px 0;transition:color .2s}
-  .filters button:hover,.filters button.on{color:var(--teal)}
-  .filters button.on{font-weight:500}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
-  .project{background:var(--card);border:1px solid #e6edf2;border-radius:10px;padding:26px;
-    position:relative;transition:transform .2s,box-shadow .2s;min-height:206px;display:flex;flex-direction:column}
-  .project:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(30,65,95,.09)}
-  .project .tag{font-size:11px;color:var(--teal);letter-spacing:.5px}
-  .project h3{font-size:17px;font-weight:500;margin:14px 0 10px}
-  .project p{font-size:12.5px;color:var(--muted);line-height:1.85;flex:1}
-  .tech{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}
-  .tech span{font-size:11px;color:#5f7180;background:#f1f6f9;border-radius:3px;padding:4px 9px}
-  .project .go{position:absolute;right:24px;top:24px;color:#b9c6d0;font-size:16px}
-
-  .about{background:rgba(255,255,255,.6);border-top:1px solid rgba(18,139,163,.09);
-    border-bottom:1px solid rgba(18,139,163,.09);padding:78px 0}
-  .about .cols{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
-  .about p{font-size:14px;color:#5b6a77;line-height:2.1;margin-top:18px}
-  .skills{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}
-  .skills span{font-size:12px;padding:7px 14px;border:1px solid #d9e4ea;border-radius:4px;color:#4d5f6d;background:#fff}
-
-  .contact{padding:78px 0 86px;text-align:center}
-  .contact h2{margin:14px 0 16px}
-  .contact p{font-size:13.5px;color:var(--muted)}
-  .contact .btns{justify-content:center;margin-top:30px}
-  footer{border-top:1px solid rgba(18,139,163,.10)}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;height:76px;font-size:12px;color:var(--muted)}
-
-  @media(max-width:900px){
-    .hero{grid-template-columns:1fr;gap:44px;padding:64px 0 40px}
-    .card{justify-self:start}
-    .grid{grid-template-columns:repeat(2,1fr)}
-    .about .cols{grid-template-columns:1fr;gap:30px}
-    h1{font-size:44px}
-  }
-  @media(max-width:600px){
-    .wrap{padding:0 22px}
-    nav{gap:16px}nav a{font-size:12px}
-    h1{font-size:36px}
-    .grid{grid-template-columns:1fr}
-    .stats{grid-template-columns:repeat(3,1fr);gap:8px;padding:34px 0 70px}
-    .stat .num{font-size:24px}
-    footer .wrap{flex-direction:column;justify-content:center;gap:6px;height:auto;padding:22px 0}
-  }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap">
-    <!-- 替换：左上角标识文字 -->
-    <a class="logo" href="#top"><span class="mark">PY</span><span class="txt">CYN</span></a>
-    <nav>
-      <a href="#works">作品</a>
-      <a href="#about">关于我</a>
-      <a href="#contact">联系</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-  <section class="wrap hero">
-    <div>
-      <div class="eyebrow">Python / Data Collection</div>
-      <!-- 替换：姓名、副标题、简介 -->
-      <h1>你好，我是<span class="name">你的名字</span></h1>
-      <div class="role">Python 开发与数据采集</div>
-      <p class="desc">用代码和开放数据去理解复杂的信息。我专注网页采集、数据清洗与自动化流程，把重复的工作交给程序，把时间留给思考。</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="#works">查看作品</a>
-        <a class="btn btn-ghost" href="https://github.com/fgvghvjvbkbk" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">CSDN</a>
-        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">gitee</a>
-      </div>
+    <div class="theme-picker" role="region" aria-label="背景主题切换">
+      <button class="theme-toggle" aria-label="切换背景主题" title="切换背景主题">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="2" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="22" y2="12"/></svg>
+      </button>
+      <div class="theme-swatches" id="theme-swatches"></div>
     </div>
-    <div class="card">
-      <div class="avatar">CYN</div>
-      <!-- 替换：状态、所在地 -->
-      <div class="row"><span class="k">当前状态</span><span class="v">持续充电中</span></div>
-      <div class="row"><span class="k">所在地</span><span class="v">中国 · 北京</span></div>
-      <div class="bars"><i style="background:#128ba3"></i><i style="background:#c9d6de"></i><i style="background:#d9b96b"></i><i style="background:#8fb9c9"></i></div>
-    </div>
-  </section>
 
-  <section class="wrap stats">
-    <div class="stat"><div class="num">19</div><div class="lab">精选项目</div></div>
-    <div class="stat"><div class="num">180+</div><div class="lab">学习时长</div></div>
-    <div class="stat"><div class="num">06</div><div class="lab">掌握工具</div></div>
-  </section>
-
-  <section class="wrap section" id="works">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Featured Work</div>
-        <h2>作品集</h2>
-      </div>
-      <div class="filters">
-        <button class="on" data-filter="all">全部</button>
-        <button data-filter="data">数据分析</button>
-        <button data-filter="crawler">爬虫采集</button>
-        <button data-filter="viz">可视化</button>
-      </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <header class="site-header" id="site-header">
+      <a class="brand" href="#top" aria-label="回到顶部"><span>PY</span><span data-bind="shortName">LJ</span></a>
+      <nav aria-label="主导航" id="main-nav">
+        <a href="#work" data-section="work">作品</a>
+        <a href="#about" data-section="about">关于我</a>
+        <a href="#contact" data-section="contact">联系</a>
+      </nav>
+      <a class="header-link" data-bind-href="resumeUrl" data-visible="resumeUrl" target="_blank" rel="noreferrer">简历</a>
+      <button class="hamburger" id="hamburger" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <nav aria-label="移动端导航">
+        <a href="#work" data-section="work">作品</a>
+        <a href="#about" data-section="about">关于我</a>
+        <a href="#contact" data-section="contact">联系</a>
+      </nav>
+      <a class="header-link mobile-resume" data-bind-href="resumeUrl" data-visible="resumeUrl" target="_blank" rel="noreferrer">简历</a>
     </div>
-    <!-- 替换：下面的项目卡片（可复制整块 .project 增删） -->
-    <div class="grid" id="grid">
-      <article class="project" data-cat="crawler">
-        <span class="go">↗</span><div class="tag">爬虫采集</div>
-        <h3>电商评论采集与清洗</h3>
-        <p>多站点评论自动抓取、去重与结构化存储，输出可直接用于分析的干净数据集。</p>
-        <div class="tech"><span>Python</span><span>Requests</span><span>Pandas</span></div>
-      </article>
-      <article class="project" data-cat="data">
-        <span class="go">↗</span><div class="tag">数据分析</div>
-        <h3>公开数据趋势分析</h3>
-        <p>基于公开数据集做时序与相关性分析，生成可复现的分析报告与结论摘要。</p>
-        <div class="tech"><span>Pandas</span><span>Jupyter</span><span>统计</span></div>
-      </article>
-      <article class="project" data-cat="viz">
-        <span class="go">↗</span><div class="tag">可视化</div>
-        <h3>交互式数据看板</h3>
-        <p>把采集结果做成可筛选的网页看板，支持多维度下钻与实时刷新。</p>
-        <div class="tech"><span>ECharts</span><span>HTML/CSS</span><span>JS</span></div>
-      </article>
-      <article class="project" data-cat="crawler">
-        <span class="go">↗</span><div class="tag">爬虫采集</div>
-        <h3>定时监控与推送</h3>
-        <p>定时检查目标页面变化，自动完成增量采集、差异对比与消息通知。</p>
-        <div class="tech"><span>Schedule</span><span>SQLite</span><span>通知</span></div>
-      </article>
-      <article class="project" data-cat="data">
-        <span class="go">↗</span><div class="tag">数据分析</div>
-        <h3>文本挖掘小实验</h3>
-        <p>对中文文本做分词、词频与关键词提取，快速摸清一批内容的主题分布。</p>
-        <div class="tech"><span>Jieba</span><span>Python</span><span>NLP</span></div>
-      </article>
-      <article class="project" data-cat="viz">
-        <span class="go">↗</span><div class="tag">可视化</div>
-        <h3>自动化报表生成</h3>
-        <p>把周期性数据整理成图文报表，一键导出可分享的静态页面。</p>
-        <div class="tech"><span>Jinja2</span><span>Matplotlib</span><span>HTML</span></div>
-      </article>
-    </div>
-  </section>
 
-  <section class="about" id="about">
-    <div class="wrap cols">
-      <div>
-        <div class="eyebrow">About Me</div>
-        <h2>关于我</h2>
-      </div>
-      <div>
-        <!-- 替换：关于我的介绍 -->
-        <p>喜欢把复杂的问题拆成小步骤，再用代码一步步解决。日常关注数据采集、清洗与自动化，也在持续练习把分析结果讲清楚。这里会陆续放上做过的项目和踩过的坑。</p>
-        <div class="skills">
-          <span>Python</span><span>数据采集</span><span>Pandas</span><span>SQLite</span><span>数据可视化</span><span>自动化脚本</span>
+    <main id="top">
+      <section class="intro section-shell" aria-labelledby="intro-title">
+        <div class="intro-copy">
+          <p class="eyebrow">PYTHON / DATA COLLECTION</p>
+          <h1 id="intro-title">你好，我是<span data-bind="name">林嘉</span></h1>
+          <p class="role" data-bind="title">Python 数据采集学习者</p>
+          <p class="summary" data-bind="summary">用代码把开放数据变成可理解的信息。我专注网页采集、数据清洗与自动化流程。</p>
+          <div class="actions">
+            <a class="button primary" href="#work">查看作品</a>
+            <a class="button secondary" data-bind-href="github" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="button secondary" data-bind-href="csdn" target="_blank" rel="noreferrer">CSDN</a>
+            <a class="button secondary" data-bind-href="gitee" target="_blank" rel="noreferrer">gitee</a>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+        <aside class="profile-panel" aria-label="个人资料">
+          <div class="portrait" aria-hidden="true"><span data-bind="initials">LJ</span></div>
+          <div class="profile-meta"><span>当前状态</span><strong data-bind="status">持续学习中</strong></div>
+          <div class="profile-meta"><span>所在地</span><strong data-bind="location">中国 · 杭州</strong></div>
+          <div class="profile-line"><span></span><span></span><span></span><span></span><span></span></div>
+        </aside>
+      </section>
 
-  <section class="wrap contact" id="contact">
-    <div class="eyebrow">Get In Touch</div>
-    <h2>一起聊聊</h2>
-    <p>有想法、有项目，或者只是想交流，都欢迎联系。</p>
-    <!-- 替换：邮箱与主页链接 -->
-    <div class="btns">
-      <a class="btn btn-primary" href="mailto:your@email.com">发邮件</a>
-      <a class="btn btn-ghost" href="https://github.com/fgvghvjvbkbk" target="_blank" rel="noopener">GitHub 主页</a>
-    </div>
-  </section>
-</main>
+      <section class="stats section-shell" aria-label="作品数据">
+        <div><strong id="project-count">0</strong><span>精选项目</span></div>
+        <div><strong data-bind="studyHours">120+</strong><span>学习时长</span></div>
+        <div><strong data-bind="skillCount">06</strong><span>掌握工具</span></div>
+      </section>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="year">2026</span> 你的名字 · 保留所有权利</span>
-    <span>Built with HTML &amp; CSS</span>
-  </div>
-</footer>
+      <section class="work-section section-shell" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">SELECTED WORK</p><h2 id="work-title">作品集</h2></div>
+          <div class="filter-group" aria-label="筛选作品">
+            <button class="filter active" data-filter="all">全部</button>
+            <button class="filter" data-filter="crawler">爬虫采集</button>
+            <button class="filter" data-filter="automation">自动化</button>
+            <button class="filter" data-filter="analysis">数据分析</button>
+            <button class="filter" data-filter="creative">创意作品</button>
+          </div>
+        </div>
+        <div class="project-grid" id="project-grid"></div>
+      </section>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  var btns = document.querySelectorAll('.filters button');
-  var cards = document.querySelectorAll('.project');
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      btns.forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      var f = b.getAttribute('data-filter');
-      cards.forEach(function(c){
-        c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? 'flex' : 'none';
+      <section class="about-section section-shell" id="about" aria-labelledby="about-title">
+        <div><p class="eyebrow">ABOUT ME</p><h2 id="about-title">不只采集，更关注数据的下一步。</h2></div>
+        <div class="about-content">
+          <p data-bind="about">我正在系统学习 Python 数据采集与自动化。每个项目都从一个具体问题出发，完成从抓取、清洗到可视化展示的完整流程。</p>
+          <div class="skills" id="skills"></div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-shell contact-inner">
+          <p class="eyebrow">GET IN TOUCH</p>
+          <h2 id="contact-title">期待和你交流<br />有趣的数据问题。</h2>
+          <a class="contact-mail" data-bind-href="emailLink" data-bind="email">hello@example.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="section-shell"><span>&copy; <span id="year"></span> <span data-bind="name">林嘉</span></span><span>Built with GitHub Pages</span></footer>
+    <script src="01个人作品集/content.js"></script>
+    <script>
+      // 首页位于仓库根目录，课程资源在 01个人作品集/ 子目录，统一补齐相对路径
+      portfolio.projects.forEach(function (p) {
+        ["link", "bgImage"].forEach(function (k) {
+          if (p[k] && p[k].indexOf("Portfolio/") === 0) p[k] = "01个人作品集/" + p[k];
+        });
       });
-    });
-  });
-</script>
-</body>
+    </script>
+    <script src="01个人作品集/script.js"></script>
+    <script src="01个人作品集/effects.js"></script>
+  </body>
 </html>
