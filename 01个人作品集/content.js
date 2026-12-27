@@ -10,7 +10,7 @@ const portfolio = {
   email: "qet147258369147@qq.com",
   github: "https://github.com/fgvghvjvbkbk",
   csdn: "https://blog.csdn.net/hewenxian123?spm=1000.2115.3001.5343",
-  gitee: "https://gitee.com/",
+  gitee: "https://gitee.com/he-wenxian222",
   resumeUrl: "",
   studyHours: "180+",
   skillCount: "06",
