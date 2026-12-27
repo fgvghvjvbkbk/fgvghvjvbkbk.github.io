@@ -9,7 +9,7 @@ const portfolio = {
   location: "中国 · 北京",
   email: "qet147258369147@qq.com",
   github: "https://github.com/fgvghvjvbkbk",
-  csdn: "https://www.csdn.net/",
+  csdn: "https://blog.csdn.net/hewenxian123?spm=1000.2115.3001.5343",
   gitee: "https://gitee.com/",
   resumeUrl: "",
   studyHours: "180+",
